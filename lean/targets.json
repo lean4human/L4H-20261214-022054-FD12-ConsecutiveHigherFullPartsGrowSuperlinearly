@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a3053231f56163fa707d07923bff18d14dc00c9d65b4e42be6f1961f75f2122c",
-      "source": {
-        "revision": "cdf2135d4d3cfa517ccbd9719baac297ecff3618",
-        "path": "README.md",
-        "sha256": "4679618f51ac0a3541accbe0e0c97f36e99eac00c9a5e6179a2a64a09d4a419c",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 8, Diophantine Problems, printed page 69. The displayed upper limit and the following sentence discussing the third-order case.",
-        "prior_credit": "Wouter van Doorn pointed out the existential reading of the exponent gain. A complete elementary construction and a fixed Lean proof give a positive gain for each pair. S. D. Hughes reports a larger range of gains."
-      },
       "reading": {
         "en": {
           "statement": "For every fixed pair of integers $r\\ge 3$ and $k\\ge 2$, does there exist a real $\\varepsilon=\\varepsilon(r,k)>0$ such that $\\limsup_{n\\to\\infty}G_r(n,k)/n^{1+\\varepsilon}=+\\infty$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于连续整数高阶强幂部分乘积的超线性增长问题",
           "value": "命题明确保留强幂阶数、段长、指数增量、起点阈值和比值各自的量词。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "最小组合为三阶、两项。单个整数等于一或无合格素数时积为一。起点下界可为零，实际见证至少为一。",
+        "correspondence": {
+          "conclusion": "固定正增量后，对任意实数阈值和任意自然数起点下界，都可在不小于下界的正整数起点找到严格超过阈值的归一化比值。",
+          "correspondence": "分母为正，乘回分母即得 Lean 的严格不等式。任意阈值在任意尾部均被超过，等价于扩展实数上极限等于正无穷。",
+          "definitions": "素因数分解的有限支集给出所有指数为正的素数。指数达到阶数时保留完整的素数幂。长度为 k 的区间逐项取强幂部分，零基索引加一后与原书一致。",
+          "hypotheses": "阶数和段长是满足 r≥3、k≥2 的整数。起点和被分解的整数为正。对每一组阶数和段长，指数增量取一个正实数。",
+          "reviewer": "site-review-jB8R5ODl58pyVPqzKDDKBFhkuBxvpclqrgdEguWV_GU",
+          "scope": "本题覆盖书中高阶情形的独立存在性下界问。相邻的定量上下界研究、二阶上界及固定比率子问各有其自身目标。",
+          "source_statement": "1980 年 Erdős 与 Graham 专著第八节印刷第 68 页定义强幂部分，第 69 页明确问阶数大于二且段长大于一的乘积上极限。冻结题面说明该处省略的指数增量量词。"
+        },
+        "dependencies": "目标仅导入 Mathlib，使用自然数因数分解、有限积和实数幂。外部书面构造和固定 Lean 解答为来源证据。目标准入及本站证明由正式题仓检查和对应产物判定。",
+        "domains": "阶数与段长的整数下界使自然数域给出相同范围。阈值和实数幂指数取实数，分解、区间积、起点和起点下界取自然数。",
+        "evidence": {
+          "audit_sha256": "5e5491ae036362def0b4b23d69c4c8f21cd1e16555d0784bcfb10451766ab51f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "82ffafcab071acd24f2820b17bef8732a5098c0ce6438c128eac41bbf7738dbf"
+        },
+        "nonvacuity": "阶数三和段长二满足前提，阈值与起点下界可以任意增大。正分母保证超过阈值表达的是可检验的增长。",
+        "preparer": "site-publication-cdf2135d4d3cfa517ccbd9719baac297ecff3618",
+        "reviewer": "site-review-jB8R5ODl58pyVPqzKDDKBFhkuBxvpclqrgdEguWV_GU",
+        "source_sha256": "4679618f51ac0a3541accbe0e0c97f36e99eac00c9a5e6179a2a64a09d4a419c",
+        "target_digest": "a3053231f56163fa707d07923bff18d14dc00c9d65b4e42be6f1961f75f2122c"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 8, Diophantine Problems, printed page 69. The displayed upper limit and the following sentence discussing the third-order case.",
+        "path": "README.md",
+        "prior_credit": "Wouter van Doorn pointed out the existential reading of the exponent gain. A complete elementary construction and a fixed Lean proof give a positive gain for each pair. S. D. Hughes reports a larger range of gains.",
+        "revision": "cdf2135d4d3cfa517ccbd9719baac297ecff3618",
+        "sha256": "4679618f51ac0a3541accbe0e0c97f36e99eac00c9a5e6179a2a64a09d4a419c"
+      },
+      "state": "ready",
+      "target_digest": "a3053231f56163fa707d07923bff18d14dc00c9d65b4e42be6f1961f75f2122c"
     }
   }
 }

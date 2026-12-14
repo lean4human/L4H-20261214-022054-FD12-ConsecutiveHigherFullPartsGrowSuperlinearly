@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "指数恰为 r 时该素数保留，等于 r−1 时该素数被排除。m=1 时支集为空，结果为一。",
+      "clause": "full-part",
+      "conclusion": "两边都恰好乘入指数至少为 r 的素数的完整幂。因此所得自然数为一个正整数且整除 m。",
+      "definitions": "原书精确整除的指数 a 对应 m.factorization p。支集经 r≤a 筛选，项 p^a 取原指数。",
+      "dependencies": "语义依赖 Mathlib 的自然数因数分解、Finsupp 支集及 Finset.prod，目标文件内定义固定。",
+      "hypotheses": "原书的强幂部分适用于正整数，候选块中 m=n+i+1 因 n≥1 且 i≥0 始终为正。题目采用 r≥3 的用法。",
+      "nonvacuity": "例如 r=3、m=2⁴·3² 时筛选结果为 2⁴。这个例子同时检验完整指数和低次素数排除。",
+      "quantifiers": "每个参与乘积的正整数 m 都按同一给定阶数 r 做筛选。积仅遍历其因数分解中指数为正的素数。",
+      "scope_and_credit": "定义逐项对应 Erdős 与 Graham 专著印刷第 68 页，也对应两份固定外部 Lean 文件所用的 Erdos367.B。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=2 取 n+1、n+2 两项。局部定义在 k=0 时给空积一，主命题的长度条件从二起。",
+      "clause": "consecutive-product",
+      "conclusion": "所得乘积恰好是 B_r(n+1)·…·B_r(n+k)，实数结论是在此自然数乘积上作转换。",
+      "definitions": "Finset.range k 的第 i 项取 n+i+1 的强幂部分，所有项逐个取完才做乘积。",
+      "dependencies": "有限积使用 Mathlib 的 range 与乘法。对半开区间版本作 a=n+1 的平移后，区间恰为 [a,a+k)。",
+      "hypotheses": "实际存在见证的块取 n≥1、k≥2，所以逐项分解的整数为正，至少包含两个连续整数。",
+      "nonvacuity": "最小块 n=1、k=2 含两个不同的正整数二和三，任意更大的起点保留相同的段长。",
+      "quantifiers": "固定自然数 n、k 后遍历 i=0 至 k−1，经过下标加一取到书中的 i=1 至 k。",
+      "scope_and_credit": "逐项取强幂部分对应书中印刷第 69 页的公式。外部解答采用从 a 开始的半开区间。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r=3 与 k=2 同时可取，也可分别增大。定义可用于 r=2，二阶上界和本问在原书各有位置。",
+      "clause": "fixed-parameters",
+      "conclusion": "任意允许的阶数和段长都必须得到正增量和上极限结论。只证明某个固定阶数不足以覆盖全称命题。",
+      "definitions": "r 是筛选素数幂的最低指数，k 是参与积的连续整数个数，均以自然数编码。",
+      "dependencies": "自然数的不等式约束与满足相同下界的整数范围一致，未依赖任何数论猜想。",
+      "hypotheses": "给定 r≥3 与 k≥2 后进入存在性结论。这分别来自原文的 r>2 与 k>1。",
+      "nonvacuity": "参数范围包含 r=3、k=2 及任意大的阶数和段长，范围中有偶数和奇数阶。",
+      "quantifiers": "两个全称量词位于最外层，r 与 k 独立取值；每组参数先固定，再选择指数增量。",
+      "scope_and_credit": "原书在三阶处还明确说答案不清楚。后来的完整构造覆盖这组最小参数以及所有允许的较高阶。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε=0 被排除。对任意给定的 k，要求包含 ε>k−1 会与乘积的平凡上界冲突。",
+      "clause": "existential-gain",
+      "conclusion": "每组合法参数找到一个固定正 ε 后，按该 ε 归一化的比值在每个尾部无上界。",
+      "definitions": "ε 是加在分母基准指数一上的实数增量，n 转为实数后取 1+ε 次幂。",
+      "dependencies": "存在性读法根据原书措辞、van Doorn 第 1766 帖和逐项整除导出的增长上界独立核对。",
+      "hypotheses": "显式条件 0<ε 落在存在量词内。阈值及起点下界的任意性在同一个正增量下判定。",
+      "nonvacuity": "外部构造对每个 r≥3 都能取 ε=1/(2r)>0，且该具体增量适用于所有 k≥2。",
+      "quantifiers": "存在量词位于给定 r、k 之后及所有实数 M、自然数 N 之前。增量可依赖参数，同一增量处理所有阈值。",
+      "scope_and_credit": "1980 年原文省略 ε 的量词。van Doorn 提出存在性澄清，后来的构造为该读法提供肯定答案。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "M 可以为零或负数，正的乘积和分母足够处理这些阈值。N=0 时仍须给出正起点。",
+      "clause": "infinite-limsup",
+      "conclusion": "给定任意有限阈值，每个尾部都有严格超过它的项，所以扩展实数上极限等于正无穷。若上极限为正无穷，则任何尾部都无法有有限上界。",
+      "definitions": "对正 n 的实数幂作正分母，Lean 将比值大于 M 写成 M 乘分母严格小于自然数乘积的实数值。",
+      "dependencies": "同一关系也可写成 EReal 的 atTop.limsup 等于 ⊤。移用外部半开区间声明时通过 a=n+1 衔接索引与分母。",
+      "hypotheses": "n 同时满足 N≤n 和 1≤n。后一条件保证正分母，并把有限起始段排除在上极限判断之外。",
+      "nonvacuity": "同时任取 M、N 可排除靠有限多个异常起点满足结论的情形。外部构造的见证随 j 无界增长。",
+      "quantifiers": "M 遍历所有实数，N 遍历所有自然数。n 可以共同依赖 M、N 及固定的 r、k、ε。",
+      "scope_and_credit": "这刻画 Erdős 与 Graham 高阶强幂乘积下界问的肯定方向。外部构造给出完整肯定答案，站内证明状态由题仓 CI 和证明回执产生。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82ffafcab071acd24f2820b17bef8732a5098c0ce6438c128eac41bbf7738dbf",
+  "repository": "lean4human/L4H-20261214-022054-FD12-ConsecutiveHigherFullPartsGrowSuperlinearly",
+  "reviewer_operation": "site-review-jB8R5ODl58pyVPqzKDDKBFhkuBxvpclqrgdEguWV_GU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐字核读 1980 年专著第八节印刷第 68、69 页。定义中的精确整除保留完整指数，第 69 页在 r>2 的段落写出从 i=1 到 k 的乘积、分母 n 的 1+ε 次幂及上极限趋向正无穷，并问每个 r 和 k>1 是否如此。该显示式后印作 “for every r and k > 1? This is not even clear for r = 3.” 该句未明示 ε 的量词。采用 Wouter van Doorn 提出的存在性读法。若要求每个 ε>0，因 B_r(n+i)≤n+i，固定 k 并取 ε>k−1 即得比值趋零。正向证明冻结命题回答是。否证则须给出一组合法参数，使每个正增量各有一个尾部及其有限比值上界，从而回答否。专著接着转向最大素因子，较宽泛的高阶上下界研究亦留在此题范围以外。1976 年 Erdős 关于二阶强幂部分的提问作为相关前史，1980 年专著是本项高阶问的核实出处。",
+  "source_digest": "4679618f51ac0a3541accbe0e0c97f36e99eac00c9a5e6179a2a64a09d4a419c",
+  "target_id": "proposition"
+}
