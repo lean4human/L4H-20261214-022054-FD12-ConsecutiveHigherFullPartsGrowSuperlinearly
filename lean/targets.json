@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-022054-FD12-ConsecutiveHigherFullPartsGrowSuperlinearly",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a3053231f56163fa707d07923bff18d14dc00c9d65b4e42be6f1961f75f2122c",
+      "source": {
+        "revision": "1b6f12054d791ac13bb491762afaf16e1b4e3bb3",
+        "path": "README.md",
+        "sha256": "51294d0b0857c90eaaadc852f131ae73e04d0af284911e605db5f6edec343b13",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 8, Diophantine Problems, printed page 69. The displayed upper limit and the following sentence discussing the third-order case.",
+        "prior_credit": "Wouter van Doorn pointed out the existential reading of the exponent gain. A complete elementary construction and a fixed Lean proof give a positive gain for each pair. S. D. Hughes reports a larger range of gains."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every fixed pair of integers $r\\ge 3$ and $k\\ge 2$, does there exist a real $\\varepsilon=\\varepsilon(r,k)>0$ such that $\\limsup_{n\\to\\infty}G_r(n,k)/n^{1+\\varepsilon}=+\\infty$?",
+          "title": "Erdős–Graham question on superlinear growth of consecutive higher full parts",
+          "value": "The target preserves the independent quantifiers on the order, block length, exponent gain, threshold, and ratio."
+        },
+        "zh": {
+          "statement": "对每组固定的整数 $r\\ge 3$ 和 $k\\ge 2$，是否存在实数 $\\varepsilon=\\varepsilon(r,k)>0$，使 $\\limsup_{n\\to\\infty}G_r(n,k)/n^{1+\\varepsilon}=+\\infty$？",
+          "title": "埃尔德什与格雷厄姆关于连续整数高阶强幂部分乘积的超线性增长问题",
+          "value": "命题明确保留强幂阶数、段长、指数增量、起点阈值和比值各自的量词。"
+        }
+      }
+    }
+  }
 }
