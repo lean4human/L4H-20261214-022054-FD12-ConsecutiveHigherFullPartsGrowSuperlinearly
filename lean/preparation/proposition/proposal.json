@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "its $r$-full part is $B_r(m)=\\prod_{p:\\,v_p(m)\\ge r}p^{v_p(m)}$. Each factor includes the full exponent of the prime in $m$.",
+      "id": "full-part",
+      "lean_fragment": "let fullPart (r m : ℕ) : ℕ :=\n  (m.factorization.support.filter (fun p => r ≤ m.factorization p)).prod\n    (fun p => p ^ m.factorization p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对正整数 $n,k$，记 $G_r(n,k)=\\prod_{i=1}^{k}B_r(n+i)$。空积为 $1$。",
+      "id": "consecutive-product",
+      "lean_fragment": "let block (r n k : ℕ) : ℕ :=\n  (Finset.range k).prod (fun i => fullPart r (n + i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed pair of integers $r\\ge 3$ and $k\\ge 2$",
+      "id": "fixed-parameters",
+      "lean_fragment": "∀ r k : ℕ, 3 ≤ r → 2 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在实数 $\\varepsilon=\\varepsilon(r,k)>0$",
+      "id": "existential-gain",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧ ∀ M : ℝ, ∀ N : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $\\limsup_{n\\to\\infty}G_r(n,k)/n^{1+\\varepsilon}=+\\infty$?",
+      "id": "infinite-limsup",
+      "lean_fragment": "∀ M : ℝ, ∀ N : ℕ,\n    ∃ n : ℕ, N ≤ n ∧ 1 ≤ n ∧\n      M * (n : ℝ) ^ (1 + ε) < (block r n k : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cdf2135d4d3cfa517ccbd9719baac297ecff3618",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement defines the full part from prime valuations and expresses the infinite upper limit as arbitrarily large ratios at arbitrarily large starting indices for every allowed order and block length.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 book. Wouter van Doorn clarified the reading of the exponent gain. A later elementary construction is documented in Formal Conjectures, with a separate pinned Lean proof published by Kusasyu36.",
+      "motivation": "How large can the high prime powers in a short block of consecutive integers be when multiplied together? Erdős and Graham ask whether that product can beat a power of the starting index with exponent strictly greater than one by an arbitrarily large factor.",
+      "statement": "For every fixed pair of integers $r\\ge 3$ and $k\\ge 2$, does there exist a real $\\varepsilon=\\varepsilon(r,k)>0$ such that $\\limsup_{n\\to\\infty}G_r(n,k)/n^{1+\\varepsilon}=+\\infty$?",
+      "title": "Erdős–Graham question on superlinear growth of consecutive higher full parts"
+    },
+    "zh": {
+      "contribution": "本站的 Lean 命题按素因子的指数定义强幂部分，并以任意大的起点和任意高的比值阈值刻画上极限为正无穷。结论适用于每一组规定的阶数和段长。",
+      "credit": "保罗·埃尔德什与罗纳德·格雷厄姆在 1980 年专著中提出这道题。Wouter van Doorn 指出指数增量的存在性读法。Formal Conjectures 记录了后来的初等构造，Kusasyu36 发布了独立的固定版本 Lean 证明。",
+      "motivation": "把一段连续整数中的高次素数幂分别取出再相乘，所得乘积能有多大？埃尔德什与格雷厄姆问，能否用起点的某个严格大于一的幂来归一化，同时让比值在任意大的起点上仍可任意大。",
+      "statement": "对每组固定的整数 $r\\ge 3$ 和 $k\\ge 2$，是否存在实数 $\\varepsilon=\\varepsilon(r,k)>0$，使 $\\limsup_{n\\to\\infty}G_r(n,k)/n^{1+\\varepsilon}=+\\infty$？",
+      "title": "埃尔德什与格雷厄姆关于连续整数高阶强幂部分乘积的超线性增长问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-022054-FD12-ConsecutiveHigherFullPartsGrowSuperlinearly",
+  "review_scope": {
+    "boundary_cases": "最小组合为三阶、两项。单个整数等于一或无合格素数时积为一。起点下界可为零，实际见证至少为一。",
+    "correspondence": {
+      "conclusion": "固定正增量后，对任意实数阈值和任意自然数起点下界，都可在不小于下界的正整数起点找到严格超过阈值的归一化比值。",
+      "correspondence": "分母为正，乘回分母即得 Lean 的严格不等式。任意阈值在任意尾部均被超过，等价于扩展实数上极限等于正无穷。",
+      "definitions": "素因数分解的有限支集给出所有指数为正的素数。指数达到阶数时保留完整的素数幂。长度为 k 的区间逐项取强幂部分，零基索引加一后与原书一致。",
+      "hypotheses": "阶数和段长是满足 r≥3、k≥2 的整数。起点和被分解的整数为正。对每一组阶数和段长，指数增量取一个正实数。",
+      "reviewer": "site-review-jB8R5ODl58pyVPqzKDDKBFhkuBxvpclqrgdEguWV_GU",
+      "scope": "本题覆盖书中高阶情形的独立存在性下界问。相邻的定量上下界研究、二阶上界及固定比率子问各有其自身目标。",
+      "source_statement": "1980 年 Erdős 与 Graham 专著第八节印刷第 68 页定义强幂部分，第 69 页明确问阶数大于二且段长大于一的乘积上极限。冻结题面说明该处省略的指数增量量词。"
+    },
+    "dependencies": "目标仅导入 Mathlib，使用自然数因数分解、有限积和实数幂。外部书面构造和固定 Lean 解答为来源证据。目标准入及本站证明由正式题仓检查和对应产物判定。",
+    "domains": "阶数与段长的整数下界使自然数域给出相同范围。阈值和实数幂指数取实数，分解、区间积、起点和起点下界取自然数。",
+    "nonvacuity": "阶数三和段长二满足前提，阈值与起点下界可以任意增大。正分母保证超过阈值表达的是可检验的增长。",
+    "preparer": "site-publication-cdf2135d4d3cfa517ccbd9719baac297ecff3618",
+    "reviewer": "site-review-jB8R5ODl58pyVPqzKDDKBFhkuBxvpclqrgdEguWV_GU",
+    "source_sha256": "4679618f51ac0a3541accbe0e0c97f36e99eac00c9a5e6179a2a64a09d4a419c",
+    "target_digest": "a3053231f56163fa707d07923bff18d14dc00c9d65b4e42be6f1961f75f2122c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 8, Diophantine Problems, printed page 69. The displayed upper limit and the following sentence discussing the third-order case.",
+    "path": "README.md",
+    "prior_credit": "Wouter van Doorn pointed out the existential reading of the exponent gain. A complete elementary construction and a fixed Lean proof give a positive gain for each pair. S. D. Hughes reports a larger range of gains.",
+    "revision": "cdf2135d4d3cfa517ccbd9719baac297ecff3618",
+    "sha256": "4679618f51ac0a3541accbe0e0c97f36e99eac00c9a5e6179a2a64a09d4a419c"
+  },
+  "source_digest": "4679618f51ac0a3541accbe0e0c97f36e99eac00c9a5e6179a2a64a09d4a419c",
+  "sources": {
+    "README.md": {
+      "sha256": "4679618f51ac0a3541accbe0e0c97f36e99eac00c9a5e6179a2a64a09d4a419c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet fullPart (r m : ℕ) : ℕ :=\n  (m.factorization.support.filter (fun p => r ≤ m.factorization p)).prod\n    (fun p => p ^ m.factorization p)\nlet block (r n k : ℕ) : ℕ :=\n  (Finset.range k).prod (fun i => fullPart r (n + i + 1))\n∀ r k : ℕ, 3 ≤ r → 2 ≤ k →\n  ∃ ε : ℝ, 0 < ε ∧ ∀ M : ℝ, ∀ N : ℕ,\n    ∃ n : ℕ, N ≤ n ∧ 1 ≤ n ∧\n      M * (n : ℝ) ^ (1 + ε) < (block r n k : ℝ)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "a3053231f56163fa707d07923bff18d14dc00c9d65b4e42be6f1961f75f2122c"
+  },
+  "target_id": "proposition"
+}
